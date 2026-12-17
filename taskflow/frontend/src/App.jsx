@@ -15,6 +15,10 @@ export default function App() {
   const [priority, setPriority] = useState("medium");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [editingTaskId, setEditingTaskId] = useState(null);
+  const [editingTitle, setEditingTitle] = useState("");
+  const [editingDescription, setEditingDescription] = useState("");
+  const [editingPriority, setEditingPriority] = useState("medium");
 
   const loadTasks = useCallback(async () => {
     setLoading(true);
@@ -71,8 +75,10 @@ export default function App() {
       });
       if (!response.ok) throw new Error("Could not update task.");
       await loadTasks();
+      return true;
     } catch (err) {
       setError(err.message);
+      return false;
     }
   }
 
@@ -86,6 +92,20 @@ export default function App() {
     } catch (err) {
       setError(err.message);
     }
+  }
+
+  async function handleEditTask(task) {
+    setEditingTaskId(task.id);
+    setEditingTitle(task.title);
+    setEditingDescription(task.description || "");
+    setEditingPriority(task.priority);
+  }
+
+  function handleCancelEditing() {
+    setEditingTaskId(null);
+    setEditingTitle("");
+    setEditingDescription("");
+    setEditingPriority("medium");
   }
 
   return (
@@ -187,6 +207,56 @@ export default function App() {
             <div className="task-list">
               {tasks.map((task) => (
                 <article className="task-item" key={task.id}>
+                  {editingTaskId === task.id ? (
+                    <form
+                      className="task-edit-form"
+                      onSubmit={async (event) => {
+                      event.preventDefault();
+
+                      const success = await updateTask(task, {
+                        title: editingTitle.trim(),
+                        description: editingDescription.trim(),
+                        priority: editingPriority,
+                      });
+
+                      if (success) {
+                        setEditingTaskId(null);
+                      }
+                    }}
+                    >
+                      <input
+                        value={editingTitle}
+                        onChange={(event) => setEditingTitle(event.target.value)}
+                        placeholder="Task title"
+                        maxLength={120}
+                      />
+                      <textarea
+                        value={editingDescription}
+                        onChange={(event) => setEditingDescription(event.target.value)}
+                        placeholder="Task description (optional)"
+                        maxLength={1000}
+                        rows={3}
+                      />
+                      <select
+                        value={editingPriority}
+                        onChange={(event) => setEditingPriority(event.target.value)}
+                      >
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                      </select>
+                      <div className="task-edit-actions">
+                        <button type="submit" className="save-button">Save</button>
+                        <button
+                          type="button"
+                          className="cancel-button"
+                          onClick={handleCancelEditing}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </form>
+                  ) : (
                   <div className="task-main">
                     <div className="task-title-row">
                       <h3 className={task.status === "completed" ? "task-title done" : "task-title"}>
@@ -206,11 +276,15 @@ export default function App() {
                         <option value="in_progress">In progress</option>
                         <option value="completed">Completed</option>
                       </select>
+                      <button className="edit-button" type="button" onClick={() => handleEditTask(task)}>
+                        Edit
+                      </button>
                       <button className="delete-button" type="button" onClick={() => deleteTask(task)}>
                         Delete
                       </button>
                     </div>
                   </div>
+                  )}
                 </article>
               ))}
             </div>

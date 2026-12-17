@@ -167,3 +167,7 @@ Example request body:
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Documentation
+
+- [Project Specification](docs/PROJECT_SPECIFICATION.md) — Functional and technical requirements for TaskFlow.
