@@ -1,7 +1,7 @@
 # TaskFlow — Project Specification
 
 **Document version:** 1.1  
-**Project status:** Core functionality implemented; Docker integration in progress  
+**Project status:** Core functionality and Docker integration implemented
 **Application type:** Full-stack web application  
 **Purpose:** Personal task management
 

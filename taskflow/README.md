@@ -19,6 +19,8 @@ TaskFlow lets you create tasks, set priorities, track progress, filter by status
 
 ```text
 taskflow/
+├── .env.example
+├── compose.yaml
 ├── backend/
 │   ├── app/
 │   │   ├── __init__.py
@@ -32,8 +34,10 @@ taskflow/
 │   ├── tests/
 │   │   └── test_tasks.py
 │   ├── .env.example
+│   ├── Dockerfile
 │   └── requirements.txt
 └── frontend/
+    ├── Dockerfile
     ├── index.html
     ├── package.json
     └── src/
@@ -47,6 +51,36 @@ taskflow/
 - Python 3.10+
 - Node.js 18+
 - PostgreSQL 14+ (or Docker to run PostgreSQL)
+- Docker with Docker Compose for the containerized setup
+
+## Run the full stack with Docker
+
+From the project root:
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+The application is then available at:
+
+- Frontend: http://localhost:5173
+- API: http://localhost:8000
+- Swagger UI: http://localhost:8000/docs
+
+The compose setup starts PostgreSQL, FastAPI, and the built React frontend. PostgreSQL data is stored in the `taskflow_postgres_data` volume and survives container recreation.
+
+Stop the containers with:
+
+```bash
+docker compose down
+```
+
+To remove the persisted database as well:
+
+```bash
+docker compose down -v
+```
 
 ## 1. Start PostgreSQL
 
@@ -161,7 +195,7 @@ Example request body:
 2. Add pagination and sorting.
 3. Add user authentication and per-user tasks.
 4. Add due dates and overdue-task indicators.
-5. Add Docker Compose for the full stack.
+5. Add more advanced production deployment configuration.
 6. Deploy the frontend and backend.
 
 ## License
