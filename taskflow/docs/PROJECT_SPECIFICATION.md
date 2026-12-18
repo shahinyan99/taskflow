@@ -1,7 +1,7 @@
 # TaskFlow — Project Specification
 
-**Document version:** 1.0  
-**Project status:** Core functionality implemented  
+**Document version:** 1.1  
+**Project status:** Core functionality implemented; Docker integration in progress  
 **Application type:** Full-stack web application  
 **Purpose:** Personal task management
 
@@ -329,7 +329,7 @@ Tests must be executable using Pytest.
 
 ## 11. Current Scope Limitations
 
-The following capabilities are not currently part of v1.0:
+The following capabilities are not currently part of the implemented application:
 
 - User registration and authentication.
 - Multiple users and user-specific tasks.
@@ -381,3 +381,42 @@ Versioning rules:
 - **Major version (2.0):** Significant architectural or fundamental requirement changes.
 
 The specification must always describe the actual agreed project scope, not imagined or partially implemented functionality.
+
+## 14. Docker and Containerization Requirements (v1.1)
+
+### 14.1 Objective
+
+The application must support running its frontend, backend, and database in separate Docker containers.
+
+Docker Compose must orchestrate the application services.
+
+### 14.2 Services
+
+The Docker environment must contain three services:
+
+- **Frontend:** React application.
+- **Backend:** FastAPI application.
+- **Database:** PostgreSQL database.
+
+### 14.3 Requirements
+
+1. Each application component must have an appropriate Docker configuration.
+2. Docker Compose must start and manage all three services.
+3. The frontend must communicate with the backend.
+4. The backend must communicate with PostgreSQL using the internal Docker network.
+5. Database credentials must be supplied through environment variables.
+6. PostgreSQL data must persist through a Docker volume.
+7. The application must be startable using a single Docker Compose command.
+8. The existing local development workflow must remain available.
+
+### 14.4 Acceptance Criteria
+
+Docker integration is complete when:
+
+- All three containers start successfully.
+- The frontend is accessible from the host machine.
+- The backend API is accessible from the host machine.
+- The backend can connect to PostgreSQL.
+- Users can create, view, edit, and delete tasks through the Dockerized application.
+- PostgreSQL data survives container recreation.
+- The application can be started and stopped using Docker Compose.
